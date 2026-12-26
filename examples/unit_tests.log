@@ -1,0 +1,17 @@
+test_archive_parity (test_daily.DailyTests.test_archive_parity) ... ok
+test_calendar (test_daily.DailyTests.test_calendar) ... ok
+test_independent_positions (test_daily.DailyTests.test_independent_positions) ... ok
+test_late_signal_no_entry (test_daily.DailyTests.test_late_signal_no_entry) ... ok
+test_saved_original_models (test_daily.DailyTests.test_saved_original_models) ... 701 historical rows: feature, label and net-return parity passed
+Loading model from /workspace/scratch/8548171795b1/delivery/TQQQ_YDF_AEI/seed/latest_ydf_A_target
+Loading model from /workspace/scratch/8548171795b1/delivery/TQQQ_YDF_AEI/seed/latest_ydf_A_target_atr
+Loading model from /workspace/scratch/8548171795b1/delivery/TQQQ_YDF_AEI/seed/latest_ydf_E_target
+Loading model from /workspace/scratch/8548171795b1/delivery/TQQQ_YDF_AEI/seed/latest_ydf_E_target_atr
+Loading model from /workspace/scratch/8548171795b1/delivery/TQQQ_YDF_AEI/seed/latest_ydf_I_target
+Loading model from /workspace/scratch/8548171795b1/delivery/TQQQ_YDF_AEI/seed/latest_ydf_I_target_atr
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.340s
+
+OK
