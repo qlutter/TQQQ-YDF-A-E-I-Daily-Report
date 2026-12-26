@@ -1,0 +1,4 @@
+date,model,equity,drawdown,event,benchmark_equity
+2026-12-24,A,30000,0.0,START,30000
+2026-12-24,E,30000,0.0,START,30000
+2026-12-24,I,30000,0.0,START,30000
