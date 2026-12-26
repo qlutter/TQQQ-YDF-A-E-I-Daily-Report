@@ -1,0 +1,69 @@
+name: TQQQ A E I Daily
+on:
+  schedule:
+    - cron: '0 23 * * *' # 08:00 KST next day; UTC
+  workflow_dispatch:
+    inputs:
+      send_mail:
+        description: 'Send email (uncheck for first dry run)'
+        type: boolean
+        default: true
+      retrain_every:
+        description: 'Relearn every N new exchange sessions (1=daily, 20=original WF interval)'
+        type: string
+        default: '1'
+permissions:
+  contents: write
+concurrency:
+  group: tqqq-daily-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Update and predict
+        env:
+          RETRAIN_EVERY: ${{ inputs.retrain_every || vars.RETRAIN_EVERY || '1' }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_mail }}" = "false" ]; then
+            python daily.py --retrain-every "$RETRAIN_EVERY" --out demo_runtime
+          else
+            python daily.py --retrain-every "$RETRAIN_EVERY"
+          fi
+      - name: Persist simulated portfolios before email
+        if: github.event_name == 'schedule' || inputs.send_mail == true
+        run: |
+          git config user.name "tqqq-daily[bot]"
+          git config user.email "tqqq-daily[bot]@users.noreply.github.com"
+          git add runtime
+          if ! git diff --cached --quiet; then
+            git commit -m "Update TQQQ A/E/I daily state"
+            git push
+          fi
+      - name: Send email
+        if: github.event_name == 'schedule' || inputs.send_mail == true
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+        run: python send_email.py
+      - name: Persist email receipt
+        if: github.event_name == 'schedule' || inputs.send_mail == true
+        run: |
+          git add runtime/email_receipt.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Record TQQQ email receipt"
+            git push
+          fi
