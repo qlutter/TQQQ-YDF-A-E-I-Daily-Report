@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_signal": "2026-12-24",
-  "last_model_asof": "2026-12-24",
+  "last_signal": "2026-12-28",
+  "last_model_asof": "2026-12-28",
   "first_session": "2026-12-24",
   "signals": [
     {
@@ -87,6 +87,90 @@
       "p_atr_up05": 0.2741069245684262,
       "p_atr_up1": 0.09185616337610021,
       "p_atr_up15": 0.023217314029513925
+    },
+    {
+      "date": "2026-12-28",
+      "model": "A",
+      "action": "HOLD",
+      "target": "up",
+      "threshold": 0.65,
+      "qualifies": false,
+      "close": 54.0099983215332,
+      "required_return": 0.0,
+      "required_close": 54.0099983215332,
+      "model_asof": "2026-12-28",
+      "training_status": "RETRAINED: 1869 train / 331 validation; labels through 2026-12-28",
+      "entry_date": "2026-12-28",
+      "exit_date": "2027-01-04",
+      "p_down10": 0.15130366892268143,
+      "p_down5": 0.23356273808354377,
+      "p_up": 0.6223895199652973,
+      "p_plus1": 0.5573259816167274,
+      "p_plus2": 0.4954627545891881,
+      "p_plus3": 0.4000010401010862,
+      "p_plus5": 0.31599682883907654,
+      "p_plus7": 0.23552798524406504,
+      "p_plus10": 0.15504944844337193,
+      "p_atr_down1": 0.08732848468058489,
+      "p_atr_up05": 0.2975954903692763,
+      "p_atr_up1": 0.10564764598230121,
+      "p_atr_up15": 0.024602220912612997
+    },
+    {
+      "date": "2026-12-28",
+      "model": "E",
+      "action": "HOLD",
+      "target": "up",
+      "threshold": 0.7,
+      "qualifies": false,
+      "close": 54.0099983215332,
+      "required_return": 0.0,
+      "required_close": 54.0099983215332,
+      "model_asof": "2026-12-28",
+      "training_status": "RETRAINED: 1869 train / 331 validation; labels through 2026-12-28",
+      "entry_date": "2026-12-28",
+      "exit_date": "2027-01-04",
+      "p_down10": 0.10907298963318474,
+      "p_down5": 0.19494259322511234,
+      "p_up": 0.6805366676625981,
+      "p_plus1": 0.6129592885369619,
+      "p_plus2": 0.5626821822809956,
+      "p_plus3": 0.5023018026786378,
+      "p_plus5": 0.4066994989637678,
+      "p_plus7": 0.32685320502550413,
+      "p_plus10": 0.24990219903012298,
+      "p_atr_down1": 0.07197644674497208,
+      "p_atr_up05": 0.2664638330297271,
+      "p_atr_up1": 0.09865820093848716,
+      "p_atr_up15": 0.026404503155291456
+    },
+    {
+      "date": "2026-12-28",
+      "model": "I",
+      "action": "WAIT",
+      "target": "atr_up05",
+      "threshold": 0.4,
+      "qualifies": false,
+      "close": 54.0099983215332,
+      "required_return": 0.07243356046129837,
+      "required_close": 57.92213480047061,
+      "model_asof": "2026-12-28",
+      "training_status": "RETRAINED: 1869 train / 331 validation; labels through 2026-12-28",
+      "entry_date": null,
+      "exit_date": null,
+      "p_down10": 0.1153874870103781,
+      "p_down5": 0.21276043085963497,
+      "p_up": 0.6502716984660558,
+      "p_plus1": 0.5831513237167446,
+      "p_plus2": 0.5143892209467863,
+      "p_plus3": 0.4110158699232907,
+      "p_plus5": 0.30403740638578103,
+      "p_plus7": 0.1933037681871005,
+      "p_plus10": 0.1042167493153382,
+      "p_atr_down1": 0.054237675022776564,
+      "p_atr_up05": 0.2381524913723627,
+      "p_atr_up1": 0.08687706494122197,
+      "p_atr_up15": 0.02255316269128241
     }
   ],
   "trades": [],
@@ -111,6 +195,27 @@
       "equity": 30000,
       "drawdown": 0.0,
       "event": "START"
+    },
+    {
+      "date": "2026-12-28",
+      "model": "A",
+      "equity": 30338.89419517215,
+      "drawdown": 0.0,
+      "event": "PAPER_ENTRY"
+    },
+    {
+      "date": "2026-12-28",
+      "model": "E",
+      "equity": 30338.89419517215,
+      "drawdown": 0.0,
+      "event": "PAPER_ENTRY"
+    },
+    {
+      "date": "2026-12-28",
+      "model": "I",
+      "equity": 30000,
+      "drawdown": 0.0,
+      "event": "NONE"
     }
   ],
   "accounts": {
@@ -120,13 +225,13 @@
         "signal_date": "2026-12-24",
         "entry_date": "2026-12-28",
         "exit_date": "2027-01-04",
-        "filled": false,
+        "filled": true,
         "target": "up",
         "threshold": 0.65,
         "probability": 0.686615599738875,
         "model_asof": "2026-12-24"
       },
-      "peak": 30000
+      "peak": 30338.89419517215
     },
     "E": {
       "cash": 30000,
@@ -134,13 +239,13 @@
         "signal_date": "2026-12-24",
         "entry_date": "2026-12-28",
         "exit_date": "2027-01-04",
-        "filled": false,
+        "filled": true,
         "target": "up",
         "threshold": 0.7,
         "probability": 0.7019649062378888,
         "model_asof": "2026-12-24"
       },
-      "peak": 30000
+      "peak": 30338.89419517215
     },
     "I": {
       "cash": 30000,
